@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — DSA Tracker</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">DSA Tracker</span>
+      </div>
+
+      <ul class="navbar-menu">
+        <li class="nav-item active"><a href="./dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item"><a href="./tracker.html" class="nav-link">Problems</a></li>
+        <li class="nav-item"><a href="#analytics" class="nav-link">Analytics</a></li>
+      </ul>
+
+      <div class="navbar-user">
+        <div class="user-greeting" id="navGreeting">Hi, User!</div>
+        <div class="user-avatar" id="navAvatar">U</div>
+        <button class="btn btn-sm btn-text" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <section class="hero card">
+      <div>
+        <p class="hero-kicker">Daily progress</p>
+        <h1 class="hero-title" id="welcomeHeading">Good morning, User! 👋</h1>
+        <p class="hero-subtitle" id="welcomeSubtext">Loading your dashboard...</p>
+      </div>
+      <a class="btn btn-primary" href="./tracker.html">+ Add Problem</a>
+    </section>
+
+    <section class="stats-grid" aria-label="Dashboard stats">
+      <article class="stat-card stat-card-wide card">
+        <div class="stat-icon-wrap stat-icon-wrap--primary">🎯</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Solved</span>
+          <span class="stat-value" id="statTotalSolved">0</span>
+          <span class="stat-sub" id="statTotalQuestions">of 0 tracked</span>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon-wrap stat-icon-wrap--easy">🟢</div>
+        <div class="stat-info">
+          <span class="stat-label">Easy</span>
+          <span class="stat-value stat-value--easy" id="statEasy">0</span>
+          <span class="stat-sub" id="statEasySub">solved</span>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon-wrap stat-icon-wrap--medium">🟡</div>
+        <div class="stat-info">
+          <span class="stat-label">Medium</span>
+          <span class="stat-value stat-value--medium" id="statMedium">0</span>
+          <span class="stat-sub" id="statMediumSub">solved</span>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon-wrap stat-icon-wrap--hard">🔴</div>
+        <div class="stat-info">
+          <span class="stat-label">Hard</span>
+          <span class="stat-value stat-value--hard" id="statHard">0</span>
+          <span class="stat-sub" id="statHardSub">solved</span>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon-wrap stat-icon-wrap--streak">🔥</div>
+        <div class="stat-info">
+          <span class="stat-label">Current Streak</span>
+          <span class="stat-value" id="statStreak">0</span>
+          <span class="stat-sub" id="statStreakSub">days</span>
+        </div>
+      </article>
+
+      <article class="stat-card card">
+        <div class="stat-icon-wrap stat-icon-wrap--week">📅</div>
+        <div class="stat-info">
+          <span class="stat-label">This Week</span>
+          <span class="stat-value" id="statWeek">0</span>
+          <span class="stat-sub">problems solved</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card progress-card">
+        <div class="card-header-row">
+          <h2 class="card-title">Difficulty Progress</h2>
+          <span class="text-muted text-sm" id="totalSolvedLabel">0 solved</span>
+        </div>
+
+        <div class="difficulty-progress">
+          <div class="diff-row">
+            <div class="diff-label"><span class="badge badge-easy">Easy</span><span class="diff-count" id="easyCount">0 / 0</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar progress-bar--easy" id="easyBar"></div></div>
+            <span class="diff-pct" id="easyPct">0%</span>
+          </div>
+
+          <div class="diff-row">
+            <div class="diff-label"><span class="badge badge-medium">Medium</span><span class="diff-count" id="mediumCount">0 / 0</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar progress-bar--medium" id="mediumBar"></div></div>
+            <span class="diff-pct" id="mediumPct">0%</span>
+          </div>
+
+          <div class="diff-row">
+            <div class="diff-label"><span class="badge badge-hard">Hard</span><span class="diff-count" id="hardCount">0 / 0</span></div>
+            <div class="progress-bar-wrap"><div class="progress-bar progress-bar--hard" id="hardBar"></div></div>
+            <span class="diff-pct" id="hardPct">0%</span>
+          </div>
+        </div>
+
+        <div class="extra-stats">
+          <div class="extra-stat"><span class="extra-stat-value" id="avgTime">0</span><span class="extra-stat-label">Avg time (min)</span></div>
+          <div class="extra-stat"><span class="extra-stat-value" id="fastestSolve">0</span><span class="extra-stat-label">Fastest solve</span></div>
+          <div class="extra-stat"><span class="extra-stat-value" id="uniqueTopics">0</span><span class="extra-stat-label">Topics covered</span></div>
+          <div class="extra-stat"><span class="extra-stat-value" id="revisionDueStat">0</span><span class="extra-stat-label">Revisions due</span></div>
+        </div>
+      </article>
+
+      <article class="card streak-card">
+        <div class="streak-main">
+          <div class="streak-flame" id="streakFlame">🔥</div>
+          <div class="streak-number" id="streakNumber">0</div>
+          <div class="streak-label">Day Streak</div>
+          <div class="streak-status" id="streakStatus">Start solving today!</div>
+        </div>
+
+        <div class="streak-divider"></div>
+
+        <div class="streak-stats">
+          <div class="streak-stat"><span class="streak-stat-val" id="longestStreak">0</span><span class="streak-stat-label">Longest Streak</span></div>
+          <div class="streak-stat"><span class="streak-stat-val" id="solvedThisMonth">0</span><span class="streak-stat-label">This Month</span></div>
+          <div class="streak-stat"><span class="streak-stat-val" id="totalStarred">0</span><span class="streak-stat-label">Starred</span></div>
+        </div>
+
+        <div class="week-dots" id="weekDots"></div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid-two">
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Topic Breakdown</h2>
+          <a href="./tracker.html" class="text-sm">View all →</a>
+        </div>
+        <div id="topicList" class="stack-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Platform Distribution</h2>
+        </div>
+        <div id="platformList" class="stack-list"></div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid-two">
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Status Summary</h2>
+          <span class="text-muted text-sm" id="activityTotal">0 solves</span>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="statusDonut" width="140" height="140"></canvas>
+          <div id="statusLegend" class="status-legend"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Last 28 Days Activity</h2>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="activityChart" height="160"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid-two">
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Recently Solved</h2>
+          <a href="./tracker.html?status=Solved" class="text-sm">View all →</a>
+        </div>
+        <div id="recentList" class="stack-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header-row">
+          <h2 class="card-title">Due for Revision <span class="badge-count" id="revisionBadge" style="display:none;">0</span></h2>
+          <a href="./tracker.html" class="text-sm">View schedule →</a>
+        </div>
+        <div id="revisionList" class="stack-list"></div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card calendar-card">
+        <div class="card-header-row">
+          <h2 class="card-title">Solving Calendar</h2>
+          <span class="text-muted text-sm" id="calendarSummary">Loading calendar...</span>
+        </div>
+        <div class="calendar-legend">
+          <span>Less</span>
+          <span class="calendar-swatch level-0"></span>
+          <span class="calendar-swatch level-1"></span>
+          <span class="calendar-swatch level-2"></span>
+          <span class="calendar-swatch level-3"></span>
+          <span class="calendar-swatch level-4"></span>
+          <span>More</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

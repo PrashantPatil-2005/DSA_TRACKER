@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problems — DSA Tracker</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/tracker.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="tracker-page">
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">DSA Tracker</span>
+      </div>
+      <ul class="navbar-menu">
+        <li class="nav-item"><a href="./dashboard.html" class="nav-link">Dashboard</a></li>
+        <li class="nav-item active"><a href="./tracker.html" class="nav-link">Problems</a></li>
+      </ul>
+      <div class="navbar-user">
+        <div class="user-greeting" id="navGreeting">Hi, User!</div>
+        <div class="user-avatar" id="navAvatar">U</div>
+        <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content tracker-shell">
+    <section class="tracker-hero card">
+      <div class="tracker-hero-copy">
+        <p class="eyebrow">Problem tracker</p>
+        <h1>Search faster. Filter harder. Stay in flow.</h1>
+        <p class="hero-subtitle" id="problemCount">Loading your problem set...</p>
+      </div>
+      <div class="tracker-hero-actions">
+        <button class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
+        <button class="btn btn-primary" id="addProblemBtn">+ Add Problem</button>
+      </div>
+    </section>
+
+    <section class="tracker-panel card">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search title, topic, subtopic, notes..." />
+        <button class="btn btn-outline btn-sm" id="clearSearchBtn" type="button">Clear</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span>Topics</span>
+            <button type="button" class="text-button" data-clear-group="topic">Clear</button>
+          </div>
+          <div class="chip-group" id="topicFilterGroup"></div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span>Difficulty</span>
+            <button type="button" class="text-button" data-clear-group="difficulty">Clear</button>
+          </div>
+          <div class="chip-group" id="difficultyFilterGroup"></div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span>Platform</span>
+            <button type="button" class="text-button" data-clear-group="platform">Clear</button>
+          </div>
+          <div class="chip-group" id="platformFilterGroup"></div>
+        </div>
+
+        <div class="filter-block">
+          <div class="filter-block-header">
+            <span>Status</span>
+            <button type="button" class="text-button" data-clear-group="status">Clear</button>
+          </div>
+          <div class="chip-group" id="statusFilterGroup"></div>
+        </div>
+      </div>
+
+      <div class="advanced-filters">
+        <label class="field">
+          <span class="field-label">Date from</span>
+          <input type="date" id="dateFromFilter" class="field-input" />
+        </label>
+        <label class="field">
+          <span class="field-label">Date to</span>
+          <input type="date" id="dateToFilter" class="field-input" />
+        </label>
+        <label class="field">
+          <span class="field-label">Min confidence</span>
+          <select id="minConfidenceFilter" class="field-input">
+            <option value="">Any</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Max time</span>
+          <select id="maxTimeFilter" class="field-input">
+            <option value="">Any</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">60 min</option>
+            <option value="120">120 min</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="starredOnlyToggle" />
+          <span>Starred only</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="revisionDueToggle" />
+          <span>Revision due</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="hasNotesToggle" />
+          <span>Has notes</span>
+        </label>
+        <label class="field field-sort">
+          <span class="field-label">Sort by</span>
+          <div class="sort-row">
+            <select id="sortByFilter" class="field-input">
+              <option value="created_at">Newest</option>
+              <option value="updated_at">Recently updated</option>
+              <option value="title">Title</option>
+              <option value="difficulty">Difficulty</option>
+              <option value="topic">Topic</option>
+              <option value="platform">Platform</option>
+              <option value="date_solved">Date solved</option>
+              <option value="time_taken_minutes">Time taken</option>
+              <option value="confidence_level">Confidence</option>
+              <option value="revision_count">Revision count</option>
+              <option value="next_revision_date">Revision due</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="sortOrderBtn">Desc</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="tracker-meta-row">
+        <div class="result-summary" id="resultSummary">Waiting for results...</div>
+        <div class="meta-actions">
+          <span class="filter-count" id="activeFilterCount">0 active filters</span>
+          <button class="btn btn-outline btn-sm" id="clearFiltersBtn" type="button">Reset all</button>
+        </div>
+      </div>
+
+      <div class="active-chips" id="activeFilterChips"></div>
+    </section>
+
+    <section class="tracker-table-card card">
+      <div id="loadingIndicator" class="loading-state" style="display: none;">
+        <div class="spinner">⏳</div>
+        <p>Loading problems...</p>
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-icon">📭</div>
+        <h3>No problems found</h3>
+        <p id="emptyMessage">Try widening the search or clearing a few filters.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">+ Add Problem</button>
+      </div>
+
+      <div id="tableContainer" class="table-container" style="display: none;">
+        <table class="problems-table">
+          <thead>
+            <tr>
+              <th class="col-star"></th>
+              <th class="col-title sortable" data-sort="title">Problem <span class="sort-indicator">↕</span></th>
+              <th class="col-topic sortable" data-sort="topic">Topic <span class="sort-indicator">↕</span></th>
+              <th class="col-difficulty sortable" data-sort="difficulty">Difficulty <span class="sort-indicator">↕</span></th>
+              <th class="col-platform sortable" data-sort="platform">Platform <span class="sort-indicator">↕</span></th>
+              <th class="col-status sortable" data-sort="status">Status <span class="sort-indicator">↕</span></th>
+              <th class="col-time sortable" data-sort="time_taken_minutes">Time <span class="sort-indicator">↕</span></th>
+              <th class="col-date sortable" data-sort="date_solved">Solved <span class="sort-indicator">↕</span></th>
+              <th class="col-date sortable" data-sort="next_revision_date">Due <span class="sort-indicator">↕</span></th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="problemsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination" id="pagination" style="display: none;">
+        <button class="btn btn-outline btn-sm" id="prevPageBtn">← Prev</button>
+        <span class="pagination-info" id="paginationInfo">Page 1 of 1</span>
+        <button class="btn btn-outline btn-sm" id="nextPageBtn">Next →</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add New Problem</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+
+      <form id="problemForm" class="modal-form">
+        <input type="hidden" id="problemId" />
+
+        <div class="form-group">
+          <label class="form-label" for="problemTitle">Problem Title *</label>
+          <input type="text" id="problemTitle" class="form-input" placeholder="e.g., Two Sum" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="problemPlatform">Platform *</label>
+            <select id="problemPlatform" class="form-select" required>
+              <option value="">Select</option>
+              <option value="LeetCode">LeetCode</option>
+              <option value="Codeforces">Codeforces</option>
+              <option value="CodeChef">CodeChef</option>
+              <option value="HackerRank">HackerRank</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="problemDifficulty">Difficulty *</label>
+            <select id="problemDifficulty" class="form-select" required>
+              <option value="">Select</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="problemTopic">Topic *</label>
+            <select id="problemTopic" class="form-select" required>
+              <option value="">Select</option>
+              <option value="Arrays">Arrays</option>
+              <option value="Strings">Strings</option>
+              <option value="Linked List">Linked List</option>
+              <option value="Stack">Stack</option>
+              <option value="Trees">Trees</option>
+              <option value="Graphs">Graphs</option>
+              <option value="Dynamic Programming">Dynamic Programming</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="problemStatus">Status *</label>
+            <select id="problemStatus" class="form-select" required>
+              <option value="Todo">Todo</option>
+              <option value="Attempted">Attempted</option>
+              <option value="Solved">Solved</option>
+              <option value="Revising">Revising</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confidence Level (1-5)</label>
+          <div class="confidence-selector" id="confidenceSelector">
+            <button type="button" class="confidence-btn" data-value="1">1</button>
+            <button type="button" class="confidence-btn" data-value="2">2</button>
+            <button type="button" class="confidence-btn" data-value="3">3</button>
+            <button type="button" class="confidence-btn" data-value="4">4</button>
+            <button type="button" class="confidence-btn" data-value="5">5</button>
+          </div>
+          <input type="hidden" id="problemConfidence" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="problemNotes">Notes</label>
+          <textarea id="problemNotes" class="form-textarea" placeholder="Your approach..." rows="4"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-text">Save Problem</span>
+            <span class="btn-loader" style="display:none;">⏳</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteOverlay" style="display: none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Delete Problem?</h3>
+      </div>
+      <div style="padding: 1.5rem;">
+        <p id="deleteProblemTitle">Are you sure?</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="deleteCancelBtn">Cancel</button>
+          <button class="btn btn-danger" id="deleteConfirmBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/tracker.js"></script>
+</body>
+</html>

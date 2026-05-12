@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — DSA Tracker</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="auth-container">
+
+    <!-- Left Panel: Branding -->
+    <div class="auth-left">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <h1 class="brand-name">DSA Tracker</h1>
+        <p class="brand-tagline">Start your competitive programming journey</p>
+      </div>
+
+      <div class="features-list">
+        <div class="feature-item">
+          <span class="feature-icon">🎯</span>
+          <div>
+            <strong>Set Goals</strong>
+            <p>Define daily targets and track your solving pace</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📈</span>
+          <div>
+            <strong>See Growth</strong>
+            <p>Visual analytics show your improvement over time</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🏆</span>
+          <div>
+            <strong>Stay Motivated</strong>
+            <p>Streaks and milestones keep you on track daily</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📝</span>
+          <div>
+            <strong>Notes & Approaches</strong>
+            <p>Document your solutions and revisit them easily</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Register Form -->
+    <div class="auth-right">
+      <div class="auth-card">
+
+        <div class="auth-header">
+          <h2>Create your account</h2>
+          <p>Join thousands of developers tracking their DSA progress</p>
+        </div>
+
+        <!-- Alert Messages -->
+        <div class="alert alert-error" id="registerError" style="display: none;">
+          <span id="registerErrorText"></span>
+        </div>
+        <div class="alert alert-success" id="registerSuccess" style="display: none;">
+          <span id="registerSuccessText"></span>
+        </div>
+
+        <form id="registerForm" class="auth-form" novalidate>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="form-input"
+              placeholder="John Doe"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" id="fullNameError"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <span class="field-error" id="emailError"></span>
+          </div>
+
+          <!-- Username (optional) -->
+          <div class="form-group">
+            <label for="username" class="form-label">
+              Username
+              <span class="text-muted" style="font-weight: 400;">— optional</span>
+            </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-input"
+              placeholder="johndoe123"
+              autocomplete="username"
+            />
+            <span class="field-error" id="usernameError"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-with-icon">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+                aria-label="Toggle password visibility"
+              >
+                👁️
+              </button>
+            </div>
+            <!-- Password Strength Indicator -->
+            <div class="password-strength" id="passwordStrength" style="display: none;">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-text" id="strengthText"></span>
+            </div>
+            <span class="field-error" id="passwordError"></span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <div class="input-with-icon">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="form-input"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggleConfirmPassword"
+                aria-label="Toggle confirm password visibility"
+              >
+                👁️
+              </button>
+            </div>
+            <span class="field-error" id="confirmPasswordError"></span>
+          </div>
+
+          <!-- Terms -->
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                id="agreeTerms"
+                name="agreeTerms"
+                required
+              />
+              <span>
+                I agree to the
+                <a href="#" style="color: var(--color-primary);">Terms of Service</a>
+                and
+                <a href="#" style="color: var(--color-primary);">Privacy Policy</a>
+              </span>
+            </label>
+            <span class="field-error" id="termsError"></span>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-full"
+            id="registerBtn"
+          >
+            <span class="btn-text">Create Account</span>
+            <span class="btn-loader" style="display: none;">⏳ Creating account...</span>
+          </button>
+
+        </form>
+
+        <div class="auth-divider">
+          <span>Already have an account?</span>
+        </div>
+
+        <a href="./index.html" class="btn btn-outline btn-full">
+          Sign In
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+
+</body>
+</html>
