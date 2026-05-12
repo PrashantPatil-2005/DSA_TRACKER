@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — DSA Tracker</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/dark-mode.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon-sm">⚡</span>
+      <span class="brand-text">DSA Tracker</span>
+    </div>
+    <div class="navbar-links">
+      <a href="./dashboard.html" class="nav-link">Dashboard</a>
+      <a href="./tracker.html"   class="nav-link">Problems</a>
+      <a href="./revision.html"  class="nav-link">Revision</a>
+      <a href="./analytics.html" class="nav-link">Analytics</a>
+    </div>
+    <div class="navbar-user">
+      <span class="nav-greeting" id="navGreeting">Hi!</span>
+      <div class="nav-avatar" id="navAvatar">?</div>
+      <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="main-content" style="max-width:800px;">
+
+    <div class="page-header">
+      <h1>Profile Settings ⚙️</h1>
+    </div>
+
+    <!-- Alert messages -->
+    <div class="alert alert-success" id="successAlert" style="display:none;">
+      <span id="successText"></span>
+    </div>
+    <div class="alert alert-error" id="errorAlert" style="display:none;">
+      <span id="errorText"></span>
+    </div>
+
+    <!-- Profile Info -->
+    <div class="card" style="margin-bottom:var(--space-6);">
+      <h3 class="card-title" style="margin-bottom:var(--space-5);">
+        Personal Information
+      </h3>
+      <form id="profileForm">
+
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-input"
+                   placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="username" class="form-input"
+                   placeholder="@username" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input"
+                 disabled style="opacity:0.6;" />
+          <span class="text-muted text-sm">Email cannot be changed</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bio</label>
+          <textarea id="bio" class="form-textarea" rows="3"
+            placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <h4 style="margin:var(--space-5) 0 var(--space-3);">
+          Competitive Programming Profiles
+        </h4>
+
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4);">
+          <div class="form-group">
+            <label class="form-label">LeetCode Username</label>
+            <input type="text" id="leetcodeUsername" class="form-input"
+                   placeholder="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Codeforces Username</label>
+            <input type="text" id="codeforcesUsername" class="form-input"
+                   placeholder="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">CodeChef Username</label>
+            <input type="text" id="codechefUsername" class="form-input"
+                   placeholder="username" />
+          </div>
+        </div>
+
+        <div class="modal-actions" style="justify-content:flex-start;
+             padding-top:var(--space-5);border-top:1px solid var(--color-border);">
+          <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+            <span class="btn-text">Save Changes</span>
+            <span class="btn-loader" style="display:none;">⏳ Saving...</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Change Password -->
+    <div class="card" style="margin-bottom:var(--space-6);">
+      <h3 class="card-title" style="margin-bottom:var(--space-5);">
+        Change Password
+      </h3>
+      <form id="passwordForm">
+        <div class="form-group">
+          <label class="form-label">Current Password</label>
+          <input type="password" id="currentPassword" class="form-input"
+                 placeholder="Enter current password" />
+        </div>
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" id="newPassword" class="form-input"
+                   placeholder="Min 8 characters" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" id="confirmNewPassword" class="form-input"
+                   placeholder="Repeat new password" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="changePasswordBtn">
+          <span class="btn-text">Change Password</span>
+          <span class="btn-loader" style="display:none;">⏳</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Appearance -->
+    <div class="card" style="margin-bottom:var(--space-6);">
+      <h3 class="card-title" style="margin-bottom:var(--space-5);">
+        Appearance
+      </h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <p style="font-weight:600;margin-bottom:4px;">Dark Mode</p>
+          <p class="text-muted text-sm">Switch between light and dark theme</p>
+        </div>
+        <button class="btn btn-outline" id="themeToggleLarge" onclick="Theme.toggle()">
+          🌙 Toggle Dark Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- Export Data -->
+    <div class="card" style="margin-bottom:var(--space-6);">
+      <h3 class="card-title" style="margin-bottom:var(--space-4);">
+        Export Your Data
+      </h3>
+      <p class="text-muted text-sm" style="margin-bottom:var(--space-5);">
+        Download all your problems and notes. Your data belongs to you.
+      </p>
+      <div style="display:flex;gap:var(--space-3);">
+        <button class="btn btn-outline" id="exportJSONBtn">
+          ↓ Export as JSON
+        </button>
+        <button class="btn btn-outline" id="exportCSVBtn">
+          ↓ Export as CSV
+        </button>
+      </div>
+      <div class="alert alert-info" id="exportInfo"
+           style="display:none;margin-top:var(--space-4);">
+        <span id="exportInfoText"></span>
+      </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="card" style="border-color:var(--color-danger);">
+      <h3 class="card-title" style="color:var(--color-danger);
+          margin-bottom:var(--space-4);">
+        ⚠️ Danger Zone
+      </h3>
+      <p class="text-muted text-sm" style="margin-bottom:var(--space-4);">
+        These actions are permanent and cannot be undone.
+      </p>
+      <button class="btn btn-danger" id="deleteAccountBtn">
+        Delete My Account
+      </button>
+    </div>
+
+  </main>
+
+  <script src="./js/theme.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/profile.js"></script>
+
+</body>
+</html>

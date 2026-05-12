@@ -759,6 +759,12 @@
     attachEventHandlers();
     syncUrl(true);
     loadQuestions();
+
+    Shortcuts.register('n',      'Add new problem', () => openModal('add'));
+    Shortcuts.register('/',      'Focus search',    () => ui.searchInput?.focus());
+    Shortcuts.register('escape', 'Close modal',     closeModal);
+    Shortcuts.register('ctrl+e', 'Export CSV',      exportCsv);
+    Shortcuts.init();
   };
 
   document.addEventListener('DOMContentLoaded', init);

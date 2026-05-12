@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { authLimiter } = require('../middleware/rateLimiter.middleware');
 
 const {
   register,
@@ -19,8 +20,8 @@ const {
 } = require('../middleware/validate.middleware');
 
 // Public routes
-router.post('/register', validateRegister, register);
-router.post('/login', validateLogin, login);
+router.post('/register', authLimiter, validateRegister, register);
+router.post('/login', authLimiter, validateLogin, login);
 
 // Protected routes
 router.post('/logout', protect, logout);

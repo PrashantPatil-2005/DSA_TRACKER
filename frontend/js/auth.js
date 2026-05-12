@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'dsa_tracker_token';
+
 const USER_KEY = 'dsa_tracker_user';
 
 // Save token and user to localStorage

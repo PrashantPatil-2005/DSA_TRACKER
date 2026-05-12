@@ -1,7 +1,12 @@
 const DASHBOARD_SECTION_LIMIT = 10;
 
 document.addEventListener('DOMContentLoaded', async () => {
-  if (!getToken()) {
+  Shortcuts.register('n', 'Add new problem', () => window.location.href = './tracker.html');
+  Shortcuts.register('r', 'Go to revision',  () => window.location.href = './revision.html');
+  Shortcuts.register('a', 'Go to analytics', () => window.location.href = './analytics.html');
+  Shortcuts.init();
+
+  if (!window.Auth || !Auth.getToken()) {
     return;
   }
 

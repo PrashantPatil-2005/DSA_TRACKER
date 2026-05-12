@@ -1,86 +1,73 @@
+// server.js — Final version with all routes registered
+
 require('dotenv').config();
 
 const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
-const path = require('path');
+const cors    = require('cors');
+const helmet  = require('helmet');
+const morgan  = require('morgan');
+const path    = require('path');
 
-require('./config/db');
-
-const authRoutes = require('./routes/auth.routes');
-const questionRoutes = require('./routes/question.routes');
-const dashboardRoutes = require('./routes/dashboard.routes');
-const revisionRoutes = require('./routes/revision.routes');
-const { errorHandler, notFoundHandler } = require('./middleware/error.middleware');
-const logger = require('./utils/logger');
+require('./config/db');  // Test DB connection on startup
 
 const app = express();
-const frontendPath = path.join(__dirname, '..', 'frontend');
 
-app.use(helmet({
-  contentSecurityPolicy: process.env.NODE_ENV === 'production',
-}));
-
+// ── Security ─────────────────────────────────────────────────
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://127.0.0.1:5500',
+  origin:      process.env.FRONTEND_URL || 'http://127.0.0.1:5500',
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  methods:     ['GET','POST','PUT','PATCH','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type','Authorization'],
 }));
 
-if (process.env.NODE_ENV === 'development') {
-  app.use(morgan('dev'));
-}
+// ── Logging ───────────────────────────────────────────────────
+if (process.env.NODE_ENV === 'development') app.use(morgan('dev'));
 
+// ── Body parsing ──────────────────────────────────────────────
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// ── Static files ──────────────────────────────────────────────
+const frontendPath = path.join(__dirname, '..', 'frontend');
 app.use(express.static(frontendPath));
-logger.info(`Serving frontend from: ${frontendPath}`);
 
-app.get('/api/health', (req, res) => {
-  res.json({
-    success: true,
-    message: 'DSA Tracker API is running',
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV,
-    version: '1.0.0',
-  });
+// ── Health check ──────────────────────────────────────────────
+app.get('/api/health', (req, res) => res.json({
+  success: true,
+  message: 'DSA Tracker API running',
+  timestamp: new Date().toISOString(),
+  env: process.env.NODE_ENV,
+}));
+
+// ── API Routes ────────────────────────────────────────────────
+const { apiLimiter } = require('./middleware/rateLimiter.middleware');
+app.use('/api/', apiLimiter);
+
+app.use('/api/auth',      require('./routes/auth.routes'));
+app.use('/api/questions', require('./routes/question.routes'));
+app.use('/api/dashboard', require('./routes/dashboard.routes'));
+app.use('/api/revision',  require('./routes/revision.routes'));
+app.use('/api/analytics', require('./routes/analytics.routes'));
+app.use('/api/export',    require('./routes/export.routes'));
+
+// ── SPA Fallback ──────────────────────────────────────────────
+app.get('*', (req, res) => {
+  if (!req.url.startsWith('/api')) {
+    res.sendFile(path.join(frontendPath, 'index.html'));
+  }
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/questions', questionRoutes);
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/revision', revisionRoutes);
-
-app.get(/^\/(?!api).*/, (req, res) => {
-  res.sendFile(path.join(frontendPath, 'index.html'));
-});
-
+// ── Error handling ────────────────────────────────────────────
+const { notFoundHandler, errorHandler } = require('./middleware/error.middleware');
 app.use(notFoundHandler);
 app.use(errorHandler);
 
+// ── Start ─────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => {
-  console.log('=========================================');
-  console.log('DSA Question Tracker - Server Running');
-  console.log('=========================================');
-  console.log(`Environment : ${process.env.NODE_ENV}`);
-  console.log(`Backend URL : http://localhost:${PORT}`);
-  console.log(`Health Check : http://localhost:${PORT}/api/health`);
-  console.log('=========================================');
+  console.log(`\n✅ DSA Tracker running on http://localhost:${PORT}\n`);
 });
 
-process.on('uncaughtException', (error) => {
-  logger.error('Uncaught Exception - shutting down', error);
-  process.exit(1);
-});
-
-process.on('unhandledRejection', (reason) => {
-  logger.error('Unhandled Promise Rejection', reason);
-  process.exit(1);
-});
-
-module.exports = app;
+process.on('uncaughtException',    (e) => { console.error(e); process.exit(1); });
+process.on('unhandledRejection',   (e) => { console.error(e); process.exit(1); });

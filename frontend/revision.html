@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revision — DSA Tracker</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/revision.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/dark-mode.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon-sm">⚡</span>
+      <span class="brand-text">DSA Tracker</span>
+    </div>
+    <div class="navbar-links">
+      <a href="./dashboard.html" class="nav-link">Dashboard</a>
+      <a href="./tracker.html"   class="nav-link">Problems</a>
+      <a href="./revision.html"  class="nav-link active">Revision</a>
+      <a href="./analytics.html" class="nav-link">Analytics</a>
+    </div>
+    <div class="navbar-user">
+      <span class="nav-greeting" id="navGreeting">Hi!</span>
+      <div class="nav-avatar" id="navAvatar">?</div>
+      <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>Revision Centre 🔁</h1>
+        <p class="text-muted" id="revisionSubtext">
+          Loading revision schedule...
+        </p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="startSessionBtn"
+                style="display:none;">
+          ▶ Start Session
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         STATS ROW
+         ====================================================== -->
+    <div class="rev-stats-grid" id="revStatsGrid">
+      <div class="rev-stat-card">
+        <span class="rev-stat-icon">🔥</span>
+        <span class="rev-stat-value" id="revStreak">—</span>
+        <span class="rev-stat-label">Revision Streak</span>
+      </div>
+      <div class="rev-stat-card rev-stat-card--danger">
+        <span class="rev-stat-icon">⚠️</span>
+        <span class="rev-stat-value" id="overdueCount">—</span>
+        <span class="rev-stat-label">Overdue</span>
+      </div>
+      <div class="rev-stat-card rev-stat-card--warning">
+        <span class="rev-stat-icon">📅</span>
+        <span class="rev-stat-value" id="dueTodayCount">—</span>
+        <span class="rev-stat-label">Due Today</span>
+      </div>
+      <div class="rev-stat-card rev-stat-card--info">
+        <span class="rev-stat-icon">🗓️</span>
+        <span class="rev-stat-value" id="upcomingCount">—</span>
+        <span class="rev-stat-label">Next 7 Days</span>
+      </div>
+      <div class="rev-stat-card rev-stat-card--success">
+        <span class="rev-stat-icon">🏆</span>
+        <span class="rev-stat-value" id="masteredCount">—</span>
+        <span class="rev-stat-label">Mastered</span>
+      </div>
+      <div class="rev-stat-card">
+        <span class="rev-stat-icon">✅</span>
+        <span class="rev-stat-value" id="todayDoneCount">—</span>
+        <span class="rev-stat-label">Done Today</span>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         SESSION MODE PANEL (hidden by default)
+         ====================================================== -->
+    <div class="session-panel" id="sessionPanel" style="display:none;">
+      <div class="session-header">
+        <div class="session-meta">
+          <span class="session-badge">SESSION MODE</span>
+          <span class="session-progress-text" id="sessionProgressText">
+            Problem 1 of —
+          </span>
+        </div>
+        <button class="btn btn-sm btn-outline" id="endSessionBtn">
+          ✕ End Session
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="session-progress-bar-wrap">
+        <div class="session-progress-bar" id="sessionProgressBar"
+             style="width:0%"></div>
+      </div>
+
+      <!-- Current Problem Card -->
+      <div class="session-card" id="sessionCard">
+
+        <div class="session-card-top">
+          <div class="session-badges">
+            <span class="badge" id="sessionDifficulty"></span>
+            <span class="platform-badge" id="sessionPlatform"></span>
+            <span class="session-topic-badge" id="sessionTopic"></span>
+          </div>
+          <div class="session-rev-num" id="sessionRevNum"></div>
+        </div>
+
+        <h2 class="session-title" id="sessionTitle">—</h2>
+
+        <div class="session-links">
+          <a href="#" id="sessionProblemLink" class="btn btn-sm btn-outline"
+             target="_blank" rel="noopener" style="display:none;">
+            🔗 Open Problem
+          </a>
+        </div>
+
+        <!-- Notes / Approach toggle -->
+        <div class="session-notes-toggle">
+          <button class="session-notes-btn" id="toggleNotesBtn">
+            📝 Show My Notes
+          </button>
+        </div>
+        <div class="session-notes-content" id="sessionNotesContent"
+             style="display:none;">
+          <div class="session-notes-text" id="sessionNotes">
+            No notes saved for this problem.
+          </div>
+        </div>
+
+        <!-- Confidence Rating -->
+        <div class="session-confidence">
+          <p class="session-confidence-label">
+            How well do you remember this solution?
+          </p>
+          <div class="session-conf-buttons" id="sessionConfButtons">
+            <button class="session-conf-btn" data-conf="1">
+              <span class="conf-emoji">😰</span>
+              <span class="conf-label">Forgot</span>
+            </button>
+            <button class="session-conf-btn" data-conf="2">
+              <span class="conf-emoji">😕</span>
+              <span class="conf-label">Struggled</span>
+            </button>
+            <button class="session-conf-btn" data-conf="3">
+              <span class="conf-emoji">😐</span>
+              <span class="conf-label">Okay</span>
+            </button>
+            <button class="session-conf-btn" data-conf="4">
+              <span class="conf-emoji">😊</span>
+              <span class="conf-label">Good</span>
+            </button>
+            <button class="session-conf-btn" data-conf="5">
+              <span class="conf-emoji">😎</span>
+              <span class="conf-label">Perfect</span>
+            </button>
+          </div>
+          <div class="session-conf-hint" id="sessionConfHint">
+            Select a rating to mark this revision complete
+          </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="session-timer-wrap">
+          <span class="session-timer" id="sessionTimer">00:00</span>
+          <button class="session-timer-btn" id="timerResetBtn"
+                  title="Reset timer">↺</button>
+        </div>
+
+      </div>
+
+      <!-- Session navigation -->
+      <div class="session-nav">
+        <button class="btn btn-outline" id="sessionPrevBtn" disabled>
+          ← Previous
+        </button>
+        <button class="btn btn-outline" id="sessionSkipBtn">
+          Skip →
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         MAIN CONTENT GRID
+         ====================================================== -->
+    <div class="rev-grid" id="revGrid">
+
+      <!-- LEFT: Due Today + Overdue -->
+      <div class="rev-left">
+
+        <!-- Overdue Section -->
+        <div class="card rev-section" id="overdueSection"
+             style="display:none;">
+          <div class="card-header-row">
+            <h3 class="card-title">
+              ⚠️ Overdue
+              <span class="badge-count" id="overdueBadge">0</span>
+            </h3>
+            <button class="btn btn-sm btn-outline" id="snoozeAllBtn">
+              💤 Snooze All +1d
+            </button>
+          </div>
+          <div id="overdueList"></div>
+        </div>
+
+        <!-- Due Today Section -->
+        <div class="card rev-section">
+          <div class="card-header-row">
+            <h3 class="card-title">
+              📅 Due Today
+              <span class="badge-count" id="dueTodayBadge">0</span>
+            </h3>
+            <button class="btn btn-sm btn-primary" id="startAllBtn"
+                    style="display:none;">
+              ▶ Revise All
+            </button>
+          </div>
+          <div id="dueTodayList">
+            <div class="skeleton-list">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Done Today Section -->
+        <div class="card rev-section" id="doneTodaySection"
+             style="display:none;">
+          <div class="card-header-row">
+            <h3 class="card-title">
+              ✅ Done Today
+              <span class="badge-count badge-count--green"
+                    id="doneTodayBadge">0</span>
+            </h3>
+          </div>
+          <div id="doneTodayList"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Upcoming + Calendar + History -->
+      <div class="rev-right">
+
+        <!-- Upcoming Revisions -->
+        <div class="card rev-section">
+          <div class="card-header-row">
+            <h3 class="card-title">🗓️ Next 7 Days</h3>
+          </div>
+          <div id="upcomingList">
+            <div class="skeleton-list">
+              <div class="skeleton-row"></div>
+              <div class="skeleton-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revision Calendar -->
+        <div class="card rev-section">
+          <div class="card-header-row">
+            <h3 class="card-title">Revision Calendar</h3>
+            <div class="calendar-legend">
+              <span class="cal-legend-item cal-legend-done">Done</span>
+              <span class="cal-legend-item cal-legend-scheduled">Scheduled</span>
+            </div>
+          </div>
+          <div id="revCalendar" class="rev-calendar"></div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card rev-section">
+          <h3 class="card-title" style="margin-bottom:var(--space-4);">
+            Revision Stats
+          </h3>
+          <div class="quick-stats-grid" id="quickStatsGrid">
+            <div class="quick-stat">
+              <span class="quick-stat-val" id="totalRevisions">—</span>
+              <span class="quick-stat-label">Total Revisions</span>
+            </div>
+            <div class="quick-stat">
+              <span class="quick-stat-val" id="uniqueRevised">—</span>
+              <span class="quick-stat-label">Problems Revised</span>
+            </div>
+            <div class="quick-stat">
+              <span class="quick-stat-val" id="avgConfidence">—</span>
+              <span class="quick-stat-label">Avg Confidence</span>
+            </div>
+            <div class="quick-stat">
+              <span class="quick-stat-val" id="completionRate">—</span>
+              <span class="quick-stat-label">Completion Rate</span>
+            </div>
+          </div>
+
+          <!-- Confidence Distribution Bar -->
+          <div class="conf-dist" id="confDist" style="display:none;">
+            <p class="text-sm font-medium"
+               style="margin-bottom:var(--space-3);">
+               Confidence Distribution
+            </p>
+            <div class="conf-dist-bars" id="confDistBars"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ======================================================
+       QUICK REVIEW MODAL
+       Appears when clicking "Review" on a single problem
+       ====================================================== -->
+  <div class="modal-overlay" id="reviewModalOverlay" style="display:none;">
+    <div class="modal modal-review">
+
+      <div class="modal-header">
+        <h3 class="modal-title" id="reviewModalTitle">Review Problem</h3>
+        <button class="modal-close" id="reviewModalClose">✕</button>
+      </div>
+
+      <div class="review-modal-body">
+
+        <!-- Problem info -->
+        <div class="review-problem-meta" id="reviewProblemMeta"></div>
+
+        <!-- Notes display -->
+        <div class="review-notes-section" id="reviewNotesSection">
+          <h4 class="review-section-title">📝 Your Notes</h4>
+          <div class="review-notes-text" id="reviewNotesText">
+            No notes saved.
+          </div>
+        </div>
+
+        <!-- Confidence selector -->
+        <div class="review-confidence">
+          <h4 class="review-section-title">
+            How well do you remember this?
+          </h4>
+          <div class="session-conf-buttons" id="reviewConfButtons">
+            <button class="session-conf-btn" data-conf="1">
+              <span class="conf-emoji">😰</span>
+              <span class="conf-label">Forgot</span>
+            </button>
+            <button class="session-conf-btn" data-conf="2">
+              <span class="conf-emoji">😕</span>
+              <span class="conf-label">Struggled</span>
+            </button>
+            <button class="session-conf-btn" data-conf="3">
+              <span class="conf-emoji">😐</span>
+              <span class="conf-label">Okay</span>
+            </button>
+            <button class="session-conf-btn" data-conf="4">
+              <span class="conf-emoji">😊</span>
+              <span class="conf-label">Good</span>
+            </button>
+            <button class="session-conf-btn" data-conf="5">
+              <span class="conf-emoji">😎</span>
+              <span class="conf-label">Perfect</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Time + Notes input -->
+        <div class="review-extra">
+          <div class="form-group">
+            <label class="form-label">Time Spent (minutes)</label>
+            <input type="number" id="reviewTimeInput" class="form-input"
+                   placeholder="e.g. 10" min="1" max="480" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Session Notes (optional)</label>
+            <textarea id="reviewNotesInput" class="form-textarea" rows="2"
+              placeholder="Any notes from this revision..."></textarea>
+          </div>
+        </div>
+
+        <div class="review-actions">
+          <button class="btn btn-outline" id="reviewMasterBtn"
+                  title="Mark as mastered — no more revisions">
+            🏆 Mark Mastered
+          </button>
+          <button class="btn btn-primary" id="reviewSubmitBtn" disabled>
+            <span class="btn-text">Mark Complete</span>
+            <span class="btn-loader" style="display:none;">⏳</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+    <script src="./js/theme.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/revision.js"></script>
+
+</body>
+</html>

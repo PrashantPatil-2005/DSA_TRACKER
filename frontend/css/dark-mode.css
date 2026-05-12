@@ -1,0 +1,37 @@
+/* dark-mode.css — Dark theme variable overrides */
+
+[data-theme="dark"] {
+  --color-bg:         #0f172a;
+  --color-surface:    #1e293b;
+  --color-surface-2:  #334155;
+  --color-border:     #334155;
+  --color-border-focus: #818cf8;
+
+  --color-text:       #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-text-light: #64748b;
+
+  --color-primary:       #818cf8;
+  --color-primary-dark:  #6366f1;
+  --color-primary-light: #1e1b4b;
+
+  --color-success-light: #052e16;
+  --color-warning-light: #1c1202;
+  --color-danger-light:  #1c0a0a;
+  --color-info-light:    #0c1a2e;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Heatmap cells in dark mode */
+[data-theme="dark"] .hm-0 { background: #1e293b; }
+[data-theme="dark"] .hm-1 { background: #14532d; }
+[data-theme="dark"] .hm-2 { background: #15803d; }
+[data-theme="dark"] .hm-3 { background: #16a34a; }
+[data-theme="dark"] .hm-4 { background: #22c55e; }
+
+/* Scrollbar in dark mode */
+[data-theme="dark"] ::-webkit-scrollbar-track  { background: #1e293b; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb  { background: #334155; }

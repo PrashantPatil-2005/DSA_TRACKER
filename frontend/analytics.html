@@ -1,5 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>DSA Tracker - Analytics</title><link rel="stylesheet" href="./css/main.css" /></head>
-<body><div class="card"><h1 class="card-title">Analytics</h1><p>Phase 1 shell.</p></div></body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — DSA Tracker</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/analytics.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/dark-mode.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon-sm">⚡</span>
+      <span class="brand-text">DSA Tracker</span>
+    </div>
+    <div class="navbar-links">
+      <a href="./dashboard.html" class="nav-link">Dashboard</a>
+      <a href="./tracker.html"   class="nav-link">Problems</a>
+      <a href="./revision.html"  class="nav-link">Revision</a>
+      <a href="./analytics.html" class="nav-link active">Analytics</a>
+    </div>
+    <div class="navbar-user">
+      <span class="nav-greeting" id="navGreeting">Hi!</span>
+      <div class="nav-avatar" id="navAvatar">?</div>
+      <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>Analytics 📊</h1>
+        <p class="text-muted" id="analyticsSubtext">
+          Loading your analytics...
+        </p>
+      </div>
+      <!-- Time range selector -->
+      <div class="time-range-selector">
+        <button class="range-btn active" data-months="1">1M</button>
+        <button class="range-btn" data-months="3">3M</button>
+        <button class="range-btn" data-months="6">6M</button>
+        <button class="range-btn" data-months="12">1Y</button>
+        <button class="range-btn" data-months="24">All</button>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         ROW 1: OVERVIEW STAT CARDS
+         ====================================================== -->
+    <div class="analytics-overview-grid" id="overviewGrid">
+      <div class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-label">Total Solved</span>
+          <span class="overview-icon">✅</span>
+        </div>
+        <div class="overview-value" id="ov-totalSolved">—</div>
+        <div class="overview-sub" id="ov-totalSolvedSub">of — tracked</div>
+        <div class="overview-bar-wrap">
+          <div class="overview-bar overview-bar--primary" id="ov-solveBar"
+               style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-label">Consistency</span>
+          <span class="overview-icon">📈</span>
+        </div>
+        <div class="overview-value" id="ov-consistency">—%</div>
+        <div class="overview-sub" id="ov-consistencySub">active days / 30</div>
+        <div class="overview-bar-wrap">
+          <div class="overview-bar overview-bar--success" id="ov-consistencyBar"
+               style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-label">Avg Solve Time</span>
+          <span class="overview-icon">⏱️</span>
+        </div>
+        <div class="overview-value" id="ov-avgTime">— min</div>
+        <div class="overview-sub" id="ov-timeSub">fastest: — min</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-label">Avg Confidence</span>
+          <span class="overview-icon">💪</span>
+        </div>
+        <div class="overview-value" id="ov-avgConf">—/5</div>
+        <div class="overview-sub" id="ov-confSub">across all solved</div>
+        <div class="overview-bar-wrap">
+          <div class="overview-bar overview-bar--warning" id="ov-confBar"
+               style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-label">This Year</span>
+          <span class="overview-icon">🎯</span>
+        </div>
+        <div class="overview-value" id="ov-thisYear">—</div>
+        <div class="overview-sub">problems solved</div>
+      </div>
+
+      <div class="overview-card">
+        <div class="overview-card-top">
+          <span class="overview-label">Longest Streak</span>
+          <span class="overview-icon">🔥</span>
+        </div>
+        <div class="overview-value" id="ov-longestStreak">—</div>
+        <div class="overview-sub" id="ov-currentStreak">
+          current: — days
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         ROW 2: HEATMAP (full width)
+         ====================================================== -->
+    <div class="card analytics-card">
+      <div class="card-header-row">
+        <h3 class="card-title">Solving Activity — Last 365 Days</h3>
+        <div class="heatmap-legend">
+          <span class="text-muted text-sm">Less</span>
+          <div class="heatmap-legend-cells">
+            <div class="hm-legend-cell hm-0"></div>
+            <div class="hm-legend-cell hm-1"></div>
+            <div class="hm-legend-cell hm-2"></div>
+            <div class="hm-legend-cell hm-3"></div>
+            <div class="hm-legend-cell hm-4"></div>
+          </div>
+          <span class="text-muted text-sm">More</span>
+        </div>
+      </div>
+      <div class="heatmap-scroll">
+        <div class="heatmap-wrap" id="heatmapWrap">
+          <div class="heatmap-months" id="heatmapMonths"></div>
+          <div class="heatmap-days-label" id="heatmapDayLabels"></div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+      </div>
+      <div class="heatmap-stats" id="heatmapStats"></div>
+    </div>
+
+    <!-- ======================================================
+         ROW 3: MONTHLY TREND + DIFFICULTY SPLIT
+         ====================================================== -->
+    <div class="analytics-row-3">
+
+      <!-- Monthly Trend Line Chart -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">Monthly Progress</h3>
+          <div class="chart-legend-row" id="monthlyLegend"></div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="monthlyChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Difficulty Stacked Chart -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">Difficulty Breakdown</h3>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="difficultyChart" height="200"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================
+         ROW 4: WEAK TOPICS + TOPIC BARS
+         ====================================================== -->
+    <div class="analytics-row-4">
+
+      <!-- Weak Topics Table -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">⚠️ Topics Needing Attention</h3>
+          <span class="text-muted text-sm">Sorted by weakness score</span>
+        </div>
+        <div id="weakTopicsTable">
+          <div class="skeleton-list">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topic Coverage Chart -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">Topic Coverage</h3>
+          <span class="text-muted text-sm" id="topicCoverageCount"></span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="topicCoverageChart" height="280"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================
+         ROW 5: TIME ANALYSIS
+         ====================================================== -->
+    <div class="analytics-row-5">
+
+      <!-- Time by Difficulty -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">⏱️ Solving Time by Difficulty</h3>
+        </div>
+        <div id="timeByDifficulty">
+          <div class="skeleton-list">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time Distribution -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">Time Distribution</h3>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="timeDistChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Time Improvement -->
+      <div class="card analytics-card">
+        <div class="card-header-row">
+          <h3 class="card-title">Speed Improvement</h3>
+          <span class="text-muted text-sm">Avg time per month</span>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="improvementChart" height="200"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================
+         ROW 6: PLATFORM ANALYSIS
+         ====================================================== -->
+    <div class="card analytics-card">
+      <div class="card-header-row">
+        <h3 class="card-title">Platform Breakdown</h3>
+      </div>
+      <div id="platformTable">
+        <div class="skeleton-list">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+    <script src="./js/theme.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/analytics.js"></script>
+
+</body>
 </html>

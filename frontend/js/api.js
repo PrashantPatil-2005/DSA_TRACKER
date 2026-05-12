@@ -1,41 +1,37 @@
+// js/api.js — simplified using Auth utility
 const API_BASE_URL = 'http://localhost:5000/api';
-const TOKEN_KEY = 'dsa_tracker_token';
-
-const getToken = () => localStorage.getItem(TOKEN_KEY);
-
-const buildHeaders = () => {
-  const headers = { 'Content-Type': 'application/json' };
-  const token = getToken();
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-  return headers;
-};
 
 const apiRequest = async (endpoint, options = {}) => {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    headers: buildHeaders(),
-    ...options,
-  });
+  const url     = `${API_BASE_URL}${endpoint}`;
+  const token   = window.Auth?.getToken() || localStorage.getItem('dsa_tracker_token');
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  const data = await response.json();
+  try {
+    const res  = await fetch(url, { headers, ...options });
+    const data = await res.json();
 
-  if (!response.ok) {
-    const error = new Error(data.message || 'Something went wrong');
-    error.status = response.status;
-    error.data = data;
-    throw error;
+    if (!res.ok) {
+      const err     = new Error(data.message || 'Request failed');
+      err.status    = res.status;
+      err.data      = data;
+      throw err;
+    }
+    return data;
+  } catch (err) {
+    if (err.name === 'TypeError') {
+      throw new Error('Cannot connect to server. Is the backend running?');
+    }
+    throw err;
   }
-
-  return data;
 };
 
 const api = {
-  get: (endpoint) => apiRequest(endpoint, { method: 'GET' }),
-  post: (endpoint, body) => apiRequest(endpoint, { method: 'POST', body: JSON.stringify(body) }),
-  put: (endpoint, body) => apiRequest(endpoint, { method: 'PUT', body: JSON.stringify(body) }),
-  delete: (endpoint) => apiRequest(endpoint, { method: 'DELETE' }),
+  get:    (ep)       => apiRequest(ep, { method: 'GET' }),
+  post:   (ep, body) => apiRequest(ep, { method: 'POST',   body: JSON.stringify(body) }),
+  put:    (ep, body) => apiRequest(ep, { method: 'PUT',    body: JSON.stringify(body) }),
+  patch:  (ep, body) => apiRequest(ep, { method: 'PATCH',  body: JSON.stringify(body) }),
+  delete: (ep)       => apiRequest(ep, { method: 'DELETE' }),
 };
 
 window.api = api;
-window.getToken = getToken;
